@@ -14,6 +14,16 @@
         <EnableDynamicLoading>true</EnableDynamicLoading>
     </PropertyGroup>
 
+    <PropertyGroup Label="Plugin">
+        <PluginGenerateClass>true</PluginGenerateClass>
+        <PluginID>2f4b7a3e-9c1d-4f6a-8b2e-5d3c7a1f9e0b</PluginID>
+        <PluginName>Syoboi Calendar</PluginName>
+        <PluginOverview>Provides Japanese TV and streaming broadcast schedules from cal.syoboi.jp (Syoboi Calendar).</PluginOverview>
+        <PluginTags>airing-schedule,calendar,syoboi,broadcast</PluginTags>
+        <PluginIcon>Assets/icon.svg</PluginIcon>
+        <PluginThumbnail>Assets/thumbnail.svg</PluginThumbnail>
+    </PropertyGroup>
+
     <!--
         The server supplies the abstractions at runtime, so only compile-time
         assets are referenced here.
@@ -29,18 +39,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- The plugin's thumbnail and icon, read by the server through the
-             plugin. -->
-        <EmbeddedResource Include="Assets\thumbnail.svg" LogicalName="Shoko.Plugin.Syoboi.Assets.thumbnail.svg" />
-        <EmbeddedResource Include="Assets\icon.svg" LogicalName="Shoko.Plugin.Syoboi.Assets.icon.svg" />
-    </ItemGroup>
-
-    <ItemGroup>
         <!-- Injects the embedded plugin identity metadata the server reads during
              discovery. PrivateAssets alone is not enough: without ExcludeAssets
              the package's own MSBuild tasks and satellite assemblies end up in
              the plugin output. -->
-        <PackageReference Include="Shoko.BuildTools.Targets" Version="0.3.2" PrivateAssets="All" ExcludeAssets="runtime" />
+        <PackageReference Include="Shoko.BuildTools.Targets" Version="0.6.0" PrivateAssets="All" ExcludeAssets="runtime" />
         <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.203" PrivateAssets="All" />
         <PackageReference Include="SmartAnalyzers.MultithreadingAnalyzer" Version="1.1.31" PrivateAssets="All" />
     </ItemGroup>
