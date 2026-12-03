@@ -1,6 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/ShokoAnime/ShokoServer/master/Shoko.BuildTools/manifest.schema.json",
-  "type": "package",
   "id": "2f4b7a3e-9c1d-4f6a-8b2e-5d3c7a1f9e0b",
   "name": "Syoboi Calendar",
   "overview": "Provides Japanese TV and streaming broadcast schedules from cal.syoboi.jp (Syoboi Calendar).",
@@ -8,13 +7,36 @@
   "repository_url": "https://github.com/revam/dotnet-shoko-plugin-syoboi",
   "homepage_url": "https://cal.syoboi.jp/",
   "tags": [
+    "airing-scheduler",
     "service-registration",
     "airing-schedule",
     "calendar",
     "syoboi",
     "broadcast"
   ],
+  "thumbnail_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-syoboi/stable/source/Assets/thumbnail.svg",
+  "icon_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-syoboi/stable/source/Assets/icon.svg",
+  "is_meta": false,
   "releases": [
+    {
+      "version": "1.3.2",
+      "tag": "v1.3.2",
+      "released_at": "2026-12-03T16:23:42.8842213Z",
+      "channel": "Stable",
+      "release_notes": "Fixes episodes shifted by one when several channels air a show a week or more after its premiere. The plugin now learns how Syoboi\u0027s count lines up with AniDB\u0027s episode numbers from each count\u0027s first broadcast only, so late channels can no longer outvote the premiere.\n\nRebuilt against the stable abstractions \u00606.0.0\u0060.\n\nRequires Shoko Server 6.0.0 or later.",
+      "is_meta": false,
+      "dependencies": [],
+      "archives": [
+        {
+          "runtime": "any",
+          "abstraction": "6.0.0",
+          "url": "https://github.com/revam/dotnet-shoko-plugin-syoboi/releases/download/v1.3.2/SyoboiCalendar-v1.3.2-any.zip",
+          "checksum": "sha256:4c3e8ff48067dfbece7ccd67beac8b3d2dda7e2b6e9cd3fb69e8d05464c7d8b4",
+          "packed_size": 94298,
+          "unpacked_size": 271298
+        }
+      ]
+    },
     {
       "version": "1.3.1",
       "tag": "v1.3.1",
@@ -176,6 +198,5 @@
       ]
     }
   ],
-  "thumbnail_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-syoboi/stable/source/Assets/thumbnail.svg",
-  "icon_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-syoboi/stable/source/Assets/icon.svg"
+  "type": "package"
 }
