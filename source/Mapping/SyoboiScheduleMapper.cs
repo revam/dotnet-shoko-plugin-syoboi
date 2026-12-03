@@ -168,9 +168,11 @@ public static class SyoboiScheduleMapper
     /// <summary>
     /// Works out how far a title's <c>Count</c> runs ahead of AniDB's episode
     /// numbers, for a title that keeps counting across cours AniDB splits
-    /// into separate anime. A regular slot of count <c>c</c> on the air date
-    /// of AniDB episode <c>n</c> votes for <c>c - n</c>, and the most votes
-    /// win, the offset nearest <c>0</c> on a tie.
+    /// into separate anime. The first regular slot of count <c>c</c>, on the
+    /// air date of AniDB episode <c>n</c>, votes for <c>c - n</c>, and the
+    /// most votes win, the offset nearest <c>0</c> on a tie. Only a count's
+    /// first broadcast votes: a channel airing it weeks later falls on a later
+    /// episode's date, and several such channels would outvote the premiere.
     /// </summary>
     /// <param name="programs">The title's program entries, on any channel.</param>
     /// <param name="episodeNumbersByAirDate">The anime's normal episode numbers, keyed by their air date.</param>
@@ -180,18 +182,20 @@ public static class SyoboiScheduleMapper
         IReadOnlyDictionary<DateOnly, IReadOnlyList<int>> episodeNumbersByAirDate)
     {
         var votes = new Dictionary<int, int>();
-        foreach (var entry in programs)
+        var firstBroadcasts = programs
+            .Where(entry => !entry.Deleted && entry.Kind is EpisodeAiringKind.Normal && entry.Count is > 0 && entry.StartedAt is not null)
+            .GroupBy(entry => entry.Count!.Value)
+            .Select(group => group.MinBy(entry => entry.StartedAt!.Value)!);
+        foreach (var entry in firstBroadcasts)
         {
-            if (entry.Deleted || entry.Kind is not EpisodeAiringKind.Normal || entry.Count is not > 0 || entry.StartedAt is not { } startedAt)
-                continue;
-
-            foreach (var date in GetAirDates(startedAt))
+            var count = entry.Count!.Value;
+            foreach (var date in GetAirDates(entry.StartedAt!.Value))
             {
                 if (!episodeNumbersByAirDate.TryGetValue(date, out var episodeNumbers))
                     continue;
 
                 foreach (var episodeNumber in episodeNumbers)
-                    votes[entry.Count.Value - episodeNumber] = votes.GetValueOrDefault(entry.Count.Value - episodeNumber) + 1;
+                    votes[count - episodeNumber] = votes.GetValueOrDefault(count - episodeNumber) + 1;
             }
         }
 

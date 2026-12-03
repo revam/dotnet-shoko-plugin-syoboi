@@ -256,5 +256,21 @@ public class SyoboiScheduleMapperTests
         Assert.Equal(0, SyoboiScheduleMapper.FindCountOffset(programs, AirDates(new(2021, 3, 30), 3)));
     }
 
+    [Fact]
+    public void FindCountOffset_is_not_swayed_by_several_channels_a_week_behind()
+    {
+        // One premiere channel and three regional ones a week behind: only each
+        // count's first broadcast lines up with AniDB, so only it votes.
+        var programs = new List<SyoboiProgramEntry>();
+        for (var count = 1; count <= 3; count++)
+        {
+            programs.Add(WeekProgram($"p{count}", count, count - 1));
+            foreach (var chId in new[] { 128, 129, 130 })
+                programs.Add(WeekProgram($"r{chId}-{count}", count, count, chId));
+        }
+
+        Assert.Equal(0, SyoboiScheduleMapper.FindCountOffset(programs, AirDates(new(2021, 3, 30), 4)));
+    }
+
     #endregion
 }
